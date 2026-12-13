@@ -1,9 +1,11 @@
 name: Update data and deploy
 
 on:
-  # Started every morning at about 06:00 Brussels time by a scheduled task that calls the GitHub API
-  # (GitHub's built-in cron schedule did not fire reliably for this repository). Can also be started by
-  # hand: Actions -> Update data and deploy -> Run workflow.
+  # Runs every morning on GitHub's own schedule (times are UTC: 04:37 UTC = 05:37 Brussels in winter,
+  # 06:37 in summer; an off-peak minute, because runs on the hour are often delayed or skipped).
+  # Can also be started by hand: Actions -> Update data and deploy -> Run workflow.
+  schedule:
+    - cron: '37 4 * * *'
   workflow_dispatch:
     inputs:
       from:
